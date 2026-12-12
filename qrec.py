@@ -89,7 +89,7 @@ def find_max_inscribed_rectangle(vertices, ratio):
     
     # Define optimization variables: x1, y1, x2, y2
     # We maximize x2 - x1
-    c = [-1, 0, 1, 0]  # Coefficients for the objective function: maximize x2 - x1
+    c = [1, 0, -1, 0]  # linprog minimizes, so minimize x1 - x2 to maximize x2 - x1
     
     # Inequality constraints: Ax + By + C >= 0 for all rectangle vertices
     A_ineq = []
